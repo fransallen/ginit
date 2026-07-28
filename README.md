@@ -22,14 +22,20 @@ sudo cp ginit.sh /usr/local/bin/ginit && sudo chmod +x /usr/local/bin/ginit
 ## Usage
 
 ```
-ginit [options]
+ginit [<owner>/<repo> | <repo>] [options]
 ```
 
 Run inside the project directory you want to publish.
 
+The optional positional argument sets where the repo is created. Pass just a
+name (`ginit my-tool`) to create it under your own account, or `owner/repo`
+(`ginit acme/my-tool`) to create it under another user or organization you have
+access to. With no argument, the repo is created under your GitHub account
+(detected via `gh`) using the current directory name.
+
 | Option                    | Description                | Default                |
 | ------------------------- | -------------------------- | ---------------------- |
-| `-n`, `--name <n>`        | Repository name            | Current directory name |
+| `-n`, `--name <n>`        | Repository name, optionally `<owner>/<repo>` | Current directory name |
 | `-d`, `--desc <desc>`     | Repository description     | _(none)_               |
 | `-p`, `--public`          | Make the repository public | Private                |
 | `-b`, `--branch <branch>` | Default branch name        | `main`                 |
@@ -42,6 +48,12 @@ Run inside the project directory you want to publish.
 # Quickest possible use - private repo, name from current directory
 ginit
 
+# Name the repo explicitly (created under your own account)
+ginit my-awesome-tool
+
+# Create it under an organization or another account you have access to
+ginit acme/my-awesome-tool
+
 # Public repo with a custom name and description
 ginit --public --name my-awesome-tool --desc "Does something awesome"
 
@@ -53,7 +65,7 @@ ginit --branch dev --message "initial commit"
 
 1. Checks that `git` and `gh` are installed
 2. Checks that you are authenticated with GitHub CLI (`gh auth status`)
-3. Detects your GitHub username automatically via the GitHub API
+3. Detects your GitHub username automatically via the GitHub API (skipped when you pass an explicit `owner/repo`)
 4. Runs `git init` (skipped if already initialized), `git add .`, and `git commit`
 5. Creates the GitHub repository with `gh repo create` and pushes
 
