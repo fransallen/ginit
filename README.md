@@ -13,6 +13,7 @@ A tiny Bash script that initializes a local Git repository and pushes it to GitH
 
 ```bash
 # Clone or download the script, then make it executable
+cd /tmp && curl -O https://raw.githubusercontent.com/fransallen/ginit/main/ginit.sh
 chmod +x ginit.sh
 
 # Install it to your PATH without the .sh extension
